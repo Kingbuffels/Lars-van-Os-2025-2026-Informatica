@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Index</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .nav-link {
+            text-decoration: none;
+            color: #0369a1;
+            font-weight: bold;
+        }
+        .nav-link:hover {
+            color: #0284c7;
+        }
+        .active {
+            color: #0284c7;
+        }
+        .correct {
+            background-color: #d4edda;
+            border-radius: 0.375rem;
+            padding: 0.5rem;
+        }
+        .incorrect {
+            background-color: #f8d7da;
+            border-radius: 0.375rem;
+            padding: 0.5rem;
+        }
+    </style>
+</head>
+<body class="bg-blue-500 min-h-screen flex flex-col">
+
+    <!-- Navigatie horizontaal en links uitgelijnd -->
+    <nav class="bg-blue-100 py-4 px-8 mb-6 shadow-md flex space-x-6">
+        <a href="Index.html" class="nav-link" id="home-link">Home</a>
+        <a href="Grammatica.html" class="nav-link" id="about-link">Grammatica</a>
+        <a href="Geschiedenis.html" class="nav-link" id="services-link">Geschiedenis</a>
+        <a href="Litratuur.html" class="nav-link" id="portfolio-link">Litratuur</a>
+        <a href="Cultuur.html" class="nav-link" id="contact-link">Cultuur</a>
+        <a href="Quiz.html" class="nav-link" id="blog-link">Quiz</a>
+    </nav>
+
+    <!-- Quiz gecentreerd -->
+    <div class="flex-1 flex items-center justify-center p-4">
+        <div class="max-w-lg w-full bg-white rounded-2xl shadow-lg p-6">
+            <h1 class="text-2xl font-bold mb-4 text-center">De Engels Quiz</h1>
+            <div id="quiz-container"></div>
+            <button id="submit" class="w-full bg-blue-500 text-white py-2 px-4 rounded-lg mt-4 hover:bg-blue-600">Submit</button>
+            <div id="result" class="mt-4 text-center text-xl font-semibold"></div>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "Wie speelde een grote rol in de verrijking van de engelse taal?",
+                options: ["Lodewijk ", "William Shakespeare", "Albert Einstijn", "Winston Churchill"],
+                answer: "William Shakespeare"
+            },
+            {
+                question: "Waar wortelt de engelse taal vanaf?",
+                options: ["Germaans", "Frans en Germaans", "Frans", "geen van deze"],
+                answer: "Frans en Germaans"
+            },
+            {
+                question: "Wie beschreef het leven van arme kinderen en het sociale ongelijkheid?",
+                options: ["J.R.R. Tolkien", "Willian Shakespeare", "Jane Austen", "Charles Dickens"],
+                answer: "Charles Dickens"
+            },
+            {
+                question: "Wat hoort typisch bij de Engelse cultuur??",
+                options: ["Heerlijk stukie kaas", "apas en siësta", "Afternoon tea met scones, jam en clotted cream", "Pasta en Pizza"],
+                answer: "Afternoon tea met scones, jam en clotted cream"
+            },
+            {
+                question: "Wat is The Canterbury Tales?",
+                options: ["Een middeleeuwse verzameling verhalen geschreven door Geoffrey Chaucer ", "Een moderne detective geschreven door Agatha Christie", "en fantasyboek uit de 20e eeuw geschreven door Tolkien", "Een romantische roman van Jane Austen"],
+                answer: "Een middeleeuwse verzameling verhalen geschreven door Geoffrey Chaucer "
+            }
+        ];
+
+        const quizContainer = document.getElementById("quiz-container");
+        quizData.forEach((item, index) => {
+            const questionBlock = document.createElement("div");
+            questionBlock.classList.add("mb-4");
+            questionBlock.setAttribute("id", `question-${index}`);
+            questionBlock.innerHTML = `
+                <p class="font-medium text-lg">${index + 1}. ${item.question}</p>
+                ${item.options.map(option => `
+                    <label class="block">
+                        <input type="radio" name="q${index}" value="${option}" class="mr-2">
+                        ${option}
+                    </label>
+                `).join("")}
+            `;
+            quizContainer.appendChild(questionBlock);
+        });
+
+        document.getElementById("submit").addEventListener("click", () => {
+            let score = 0;
+            quizData.forEach((item, index) => {
+                const selectedOption = document.querySelector(`input[name="q${index}"]:checked`);
+                const questionBlock = document.getElementById(`question-${index}`);
+                if (selectedOption) {
+                    if (selectedOption.value === item.answer) {
+                        score++;
+                        questionBlock.classList.add("correct");
+                    } else {
+                        questionBlock.classList.add("incorrect");
+                    }
+                }
+            });
+            document.getElementById("result").innerText = `You scored ${score} out of ${quizData.length}!`;
+        });
+
+        const currentPage = window.location.pathname.split("/").pop();
+        const links = document.querySelectorAll(".nav-link");
+        links.forEach(link => {
+            if(link.getAttribute("href") === currentPage) {
+                link.classList.add("active");
+            }
+        });
+    </script>
+
+</body>
+</html>

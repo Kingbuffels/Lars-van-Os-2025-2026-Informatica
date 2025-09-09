@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Index</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #4285F4; }
+        .nav-link { margin-right: 15px; text-decoration: none; color: #0369a1; font-weight: bold; }
+        .nav-link:hover { color: #0284c7; }
+        .active { color: #0284c7; }
+		
+		.center {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 50%;
+}
+    </style>
+</head>
+<body>
+    <nav class="bg-blue-100 py-4 px-8 mb-6 shadow-md">
+        <a href="Index.html" class="nav-link" id="home-link">Home</a>
+        <a href="Grammatica.html" class="nav-link" id="about-link">Grammatica</a>
+        <a href="Geschiedenis.html" class="nav-link" id="services-link">Geschiedenis</a>
+        <a href="Litratuur.html" class="nav-link" id="portfolio-link">Litratuur</a>
+        <a href="Cultuur.html" class="nav-link" id="contact-link">Cultuur</a>
+        <a href="Quiz.html" class="nav-link" id="blog-link">Quiz</a>
+    </nav>
+    <div class="container mx-auto px-4">
+        <h1 class="text-3xl font-bold mb-4" style="color:white;" id="page-title">Welkom op onze website, hier kunt u meer leren over het vak engels!</h1>
+        <p style="color:white;" id="page-content">Dit is onze website, boven in kunt u kiezen naar welke pagina u wilt gaan.</p>
+		<p style="color:white;" id="page-content">Grammaticaal De Engelse literatuur kent een rijke en indrukwekkende geschiedenis die zich uitstrekt over meer dan duizend jaar. Van het epische gedicht Beowulf uit de middeleeuwen tot de moderne romans van vandaag, heeft de Engelse literatuur altijd een belangrijke rol gespeeld in de wereld van kunst en cultuur. In de middeleeuwen schreef Geoffrey Chaucer The Canterbury Tales, een verzameling verhalen die een levendig beeld geven van het leven in die tijd. In de zestiende en zeventiende eeuw bloeide het toneel met de opkomst van William Shakespeare, die met werken als Romeo and Juliet, Hamlet en Macbeth wereldwijd beroemd werd. In de achttiende en negentiende eeuw kwam de roman tot bloei met schrijvers als Jane Austen, bekend van Pride and Prejudice, en Charles Dickens, die het leven van arme kinderen en sociale ongelijkheid beschreef in boeken als Oliver Twist. Ook de Romantische dichters, zoals William Wordsworth en Samuel Taylor Coleridge, schreven prachtige poëzie over natuur en gevoel. In de twintigste eeuw verschenen vernieuwende en invloedrijke auteurs zoals Virginia Woolf, George Orwell (1984) en J.R.R. Tolkien (The Lord of the Rings). Tot op de dag van vandaag blijft de Engelse literatuur zich ontwikkelen, met hedendaagse schrijvers als Zadie Smith en Ian McEwan. De Engelse literatuur is niet alleen een weerspiegeling van de geschiedenis en cultuur van Engeland, maar ook een bron van inspiratie voor lezers over de hele wereld.
+
+.</p>		
+		<br>
+  <br>
+  <img src="fotolitratuur.JPG" alt="fotolitratuur" width="25" height="40" class="center">
+  </div>
+    <script>
+        const pages = {
+            "Index.html": { title: "Welkom op onze website over de Grammatica van het engels!", content: "Dit is de Grammatica pagina vol met leuke feitjes en weetjes." },
+           }
+		   
+        const currentPage = window.location.pathname.split("/").pop();
+        const links = document.querySelectorAll(".nav-link");
+        links.forEach(link => {
+            if(link.getAttribute("href") === currentPage) {
+                link.classList.add("active");
+            }
+        });
+
+        const pageData = pages[currentPage] || pages["index.html"];
+        document.getElementById("page-title").innerText = pageData.title;
+        document.getElementById("page-content").innerText = pageData.content;
+    </script>
+</body>
+</html>

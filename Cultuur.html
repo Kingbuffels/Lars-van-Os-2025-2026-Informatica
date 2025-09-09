@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Index</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #4285F4; }
+        .nav-link { margin-right: 15px; text-decoration: none; color: #0369a1; font-weight: bold; }
+        .nav-link:hover { color: #0284c7; }
+        .active { color: #0284c7; }
+		
+		.center {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 50%;
+}
+    </style>
+</head>
+<body>
+    <nav class="bg-blue-100 py-4 px-8 mb-6 shadow-md">
+        <a href="Index.html" class="nav-link" id="home-link">Home</a>
+        <a href="Grammatica.html" class="nav-link" id="about-link">Grammatica</a>
+        <a href="Geschiedenis.html" class="nav-link" id="services-link">Geschiedenis</a>
+        <a href="Litratuur.html" class="nav-link" id="portfolio-link">Litratuur</a>
+        <a href="Cultuur.html" class="nav-link" id="contact-link">Cultuur</a>
+        <a href="Quiz.html" class="nav-link" id="blog-link">Quiz</a>
+    </nav>
+    <div class="container mx-auto px-4">
+        <h1 class="text-3xl font-bold mb-4" style="color:white;" id="page-title">Welkom op onze website, hier kunt u meer leren over het vak engels!</h1>
+        <p style="color:white;" id="page-content">Dit is onze website, boven in kunt u kiezen naar welke pagina u wilt gaan.</p>
+		<p style="color:white;" id="page-content">De Engelse cultuur is rijk en veelzijdig, gevormd door eeuwenlange geschiedenis, tradities en invloeden uit de hele wereld. Engeland staat bekend om zijn koninklijke familie, typisch Britse beleefdheid, en het beroemde vijfuurtje: afternoon tea met scones, jam en clotted cream. De cultuur is diep geworteld in tradities zoals het dragen van schooluniformen, links rijden en het houden van pubquizzen in gezellige dorpscafés. Tegelijkertijd is Engeland ook een moderne, multiculturele samenleving, waar mensen van verschillende achtergronden samenleven en elkaar beïnvloeden. In muziek en mode speelt Engeland een grote rol, met wereldberoemde bands zoals The Beatles, Queen en Coldplay, en iconische stijlen uit steden als Londen. Ook op het gebied van sport is Engeland invloedrijk: het is de bakermat van voetbal, cricket en rugby, en de Premier League is een van de meest bekeken sportcompetities ter wereld. Daarnaast heeft Engeland een sterke theater- en filmcultuur, met het wereldberoemde West End in Londen en populaire films en series zoals Harry Potter, Sherlock en The Crown. Kortom, de Engelse cultuur is een mix van traditie en vernieuwing, waar oud en nieuw op een unieke manier samenkomen.
+
+.</p>		
+		<br>
+  <br>
+  <img src="Beatles.png" alt="Beatles" width="25" height="40" class="center">
+  </div>
+    <script>
+        const pages = {
+            "Index.html": { title: "Welkom op onze website over de Grammatica van het engels!", content: "Dit is de Grammatica pagina vol met leuke feitjes en weetjes." },
+           }
+		   
+        const currentPage = window.location.pathname.split("/").pop();
+        const links = document.querySelectorAll(".nav-link");
+        links.forEach(link => {
+            if(link.getAttribute("href") === currentPage) {
+                link.classList.add("active");
+            }
+        });
+
+        const pageData = pages[currentPage] || pages["index.html"];
+        document.getElementById("page-title").innerText = pageData.title;
+        document.getElementById("page-content").innerText = pageData.content;
+    </script>
+</body>
+</html>

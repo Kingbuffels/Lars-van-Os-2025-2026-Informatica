@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Index</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #4285F4; }
+        .nav-link { margin-right: 15px; text-decoration: none; color: #0369a1; font-weight: bold; }
+        .nav-link:hover { color: #0284c7; }
+        .active { color: #0284c7; }
+		
+		.center {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 50%;
+}
+    </style>
+</head>
+<body>
+    <nav class="bg-blue-100 py-4 px-8 mb-6 shadow-md">
+        <a href="Index.html" class="nav-link" id="home-link">Home</a>
+        <a href="Grammatica.html" class="nav-link" id="about-link">Grammatica</a>
+        <a href="Geschiedenis.html" class="nav-link" id="services-link">Geschiedenis</a>
+        <a href="Litratuur.html" class="nav-link" id="portfolio-link">Litratuur</a>
+        <a href="Cultuur.html" class="nav-link" id="contact-link">Cultuur</a>
+        <a href="Quiz.html" class="nav-link" id="blog-link">Quiz</a>
+    </nav>
+    <div class="container mx-auto px-4">
+        <h1 class="text-3xl font-bold mb-4" style="color:white;" id="page-title">Welkom op onze website, hier kunt u meer leren over het vak engels!</h1>
+        <p style="color:white;" id="page-content">Dit is onze website, boven in kunt u kiezen naar welke pagina u wilt gaan.</p>
+		<p style="color:white;" id="page-content">Grammaticaal is engels helemaal niet zo verschillend met andere talen, maar wist je dat het Engels bijvoeglijke naamwoorden altijd vóór het zelfstandig naamwoord zet? Je zegt dus "a big house" in plaats van "a house big". Ook opvallend is het gebruik van het hulpwerkwoord "do" in vragen en ontkenningen, zoals in "Do you like it?" of "I don’t know". Dat is vrij uniek, want veel talen doen dat niet. Bovendien kent het Engels geen grammaticaal geslacht: alles is simpelweg "the", of het nu om een man, vrouw of ding gaat. Handig, toch?
+
+.</p>		
+		<br>
+  <br>
+  <img src="Grammar.png" alt="Grammar" width="25" height="40" class="center">
+  </div>
+    <script>
+        const pages = {
+            "Index.html": { title: "Welkom op onze website over de Grammatica van het engels!", content: "Dit is de Grammatica pagina vol met leuke feitjes en weetjes." },
+           }
+		   
+        const currentPage = window.location.pathname.split("/").pop();
+        const links = document.querySelectorAll(".nav-link");
+        links.forEach(link => {
+            if(link.getAttribute("href") === currentPage) {
+                link.classList.add("active");
+            }
+        });
+
+        const pageData = pages[currentPage] || pages["index.html"];
+        document.getElementById("page-title").innerText = pageData.title;
+        document.getElementById("page-content").innerText = pageData.content;
+    </script>
+</body>
+</html>
